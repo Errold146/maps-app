@@ -1,24 +1,49 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useColorScheme } from '@/presentation/hooks/use-color-scheme';
+import PermissionCheckerProvider from '@/presentation/provider/PermissionCheckerProvider';
+
+
 
 export const unstable_settings = {
-  anchor: '(tabs)',
+  	anchor: '(tabs)',
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+	const colorScheme = useColorScheme();
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+	return (
+		<ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+			<PermissionCheckerProvider>
+				<Stack
+					screenOptions={{
+						headerShown: false
+					}}
+				>
+					<Stack.Screen 
+						name='loading/index'
+						options={{
+							animation: 'none'
+						}}
+					/>
+					
+					<Stack.Screen 
+						name='map/index'
+						options={{
+							animation: 'fade'
+						}}
+					/>
+					
+					<Stack.Screen 
+						name='permissions/index'
+						options={{
+							animation: 'fade'
+						}}
+					/>
+				</Stack>
+			</PermissionCheckerProvider>
+		</ThemeProvider>
+	);
 }
